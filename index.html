@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#2b1608,#120a04);color:#fff;padding:18px 18px 95px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.user{display:flex;gap:10px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#f5b301;display:grid;place-items:center;font-size:26px}
+.name{font-weight:bold;font-size:18px}
+.level{color:#f5b301;font-size:13px}
+.wallet{background:#fff;color:#111;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
+.assets{margin-top:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:18px;text-align:center}
+.assets small{color:#d8c3a5;letter-spacing:2px}
+.balance{font-size:38px;font-weight:900;margin:6px}
+.balance span{color:#f5b301}
+.plus{color:#39e75f;font-weight:bold}
+.coin{width:240px;height:240px;margin:34px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f5b301 45%,#9a6200);display:grid;place-items:center;font-size:105px;box-shadow:0 0 55px #f5b30166;border:8px solid #ffcf3f}
+.energy{display:flex;justify-content:space-between;font-weight:bold}
+.bar{height:12px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:8px 0 20px}
+.fill{height:100%;width:75%;background:linear-gradient(90deg,#ff8a00,#ffd23f)}
+.claim{width:100%;padding:18px;border:0;border-radius:18px;background:linear-gradient(90deg,#ff8a00,#f5b301);font-size:20px;font-weight:900;color:#241300}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;background:#1e1208;border:1px solid #ffffff22;border-radius:22px;display:flex;justify-content:space-around;padding:12px 4px;text-align:center;font-size:12px}
+.nav b{display:block;font-size:22px}
+.active{color:#f5b301}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="user"><div class="avatar">☕</div>
+  <div><div class="name" id="name">Coffee Miner</div><div class="level">⭐ Level 1</div></div></div>
+  <button class="wallet">Connect Wallet</button>
+</div>
+
+<div class="assets"><small>ASSETS</small>
+<div class="balance">1,250 <span>| $COFFEE</span></div>
+<div class="plus">+12.50 mined</div></div>
+
+<div class="coin">🫘</div>
+
+<div class="energy"><span>⚡ Energy</span><span>750 / 1000</span></div>
+<div class="bar"><div class="fill"></div></div>
+<button class="claim" onclick="alert('Claim connects in Phase 2 ☕')">CLAIM</button>
+
+<div class="nav">
+<div class="active"><b>⛏️</b>Mine</div>
+<div><b>📋</b>Tasks</div>
+<div><b>⚡</b>Miners</div>
+<div><b>👥</b>Friends</div>
+<div><b>👤</b>Profile</div>
+</div>
+
+<script>
+let tg=window.Telegram.WebApp; tg.expand();
+if(tg.initDataUnsafe.user) document.getElementById('name').innerText=tg.initDataUnsafe.user.first_name;
+</script>
+</body>
+</html>
