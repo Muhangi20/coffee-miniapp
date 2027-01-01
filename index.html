@@ -36,14 +36,14 @@ body{margin:0;background:linear-gradient(180deg,#2b1608,#120a04);color:#fff;padd
 </div>
 
 <div class="assets"><small>ASSETS</small>
-<div class="balance">1,250 <span>| $COFFEE</span></div>
-<div class="plus">+12.50 mined</div></div>
+<div class="balance" id="balance">1,250 <span>| $COFFEE</span></div>
+<div class="plus" id="status">+12.50 mined</div></div>
 
 <div class="coin">🫘</div>
 
 <div class="energy"><span>⚡ Energy</span><span>750 / 1000</span></div>
 <div class="bar"><div class="fill"></div></div>
-<button class="claim" onclick="alert('Claim connects in Phase 2 ☕')">CLAIM</button>
+<button class="claim" id="claimBtn">CLAIM</button>
 
 <div class="nav">
 <div class="active"><b>⛏️</b>Mine</div>
@@ -56,6 +56,17 @@ body{margin:0;background:linear-gradient(180deg,#2b1608,#120a04);color:#fff;padd
 <script>
 let tg=window.Telegram.WebApp; tg.expand();
 if(tg.initDataUnsafe.user) document.getElementById('name').innerText=tg.initDataUnsafe.user.first_name;
+let bal=parseFloat(localStorage.getItem('coffee_bal')||'1250');
+let balEl=document.getElementById('balance');
+let st=document.getElementById('status');
+function show(){balEl.innerHTML=bal.toFixed(2)+' <span>| $COFFEE</span>';}
+show(); st.innerText='Tap CLAIM to mine ☕';
+document.getElementById('claimBtn').onclick=function(){
+ bal+=12.50;
+ localStorage.setItem('coffee_bal',bal);
+ show(); st.innerText='+12.50 mined ☕';
+ if(tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+};
 </script>
 </body>
 </html>
